@@ -1,0 +1,234 @@
+/*
+ * Selvedge Tailoring — design tokens (Basting).
+ * The ONLY file with raw colours, fonts, sizes and spacing (see DESIGN.md).
+ * Every other stylesheet uses these custom properties.
+ *
+ * The idea: a tailor's fitting, where a garment is pinned, chalked and basted
+ * on the person who will wear it. Chalk-white pages (the fitting room's walls),
+ * calico for quieter bands (the toile a tailor fits in), worsted-charcoal ink,
+ * the navy of the fitting room's linen curtains for the dark bands — and one
+ * thread colour, madder red by default and owner-editable, for everything you
+ * can press and for the basting stitch: the one ornament, a dashed line that
+ * marks where something will change. Spectral (light, with cut-edged serifs)
+ * for headlines; Hanken Grotesk for everything else, with tabular figures for
+ * fitting lengths and prices. Edges are cut square, like cloth on the table.
+ *
+ * Token names are shared with the other Niche Pack starters (so booking.css
+ * reads the same everywhere); the comments say what each one is here.
+ */
+:root {
+  /* ── Colour ─────────────────────────────────────────────── */
+  --paper: #f6f5f1;          /* chalk white — the fitting room's walls; the page */
+  --raised: #fdfdfb;         /* white card — inputs, the booking sheet */
+  --oat: #ece9e1;            /* calico — the work band, the booking band, the booking summary */
+  --oat-deep: #dfdbd1;       /* frames while loading, skeletons */
+  --sage-100: #f0eee8;       /* quiet highlights */
+  --sage-200: #e3dfd5;       /* tags, done steps */
+  --rule: #d4cfc4;           /* hairlines (decorative) */
+  --line-input: #6e6b64;     /* input and icon-button borders (≥ 3:1 on chalk, white, calico) */
+  --line-soft: #a9a398;      /* borders of choice buttons named by their own text */
+  --mark: #2e6b45;           /* the "open" dot (≥ 3:1) */
+  --ink: #1b1d21;            /* worsted charcoal — 16:1 on the page */
+  --ink-soft: #32353b;       /* 12:1 */
+  --muted: #5a5750;          /* 6.6:1 on the page, 5.9:1 on calico */
+  --clay: #a3261a;           /* errors only (with an icon or words, never colour alone) */
+  --ply: #b6ae9f;            /* tape-measure linen — decorative only (rules, the sheet's edge) */
+  --honey-wash: #e9e4d8;
+  --scrim: rgb(27 29 33 / 0.08);
+  --veil: rgb(16 20 28 / 0.6); /* the page behind the booking sheet */
+  --clay-wash: color-mix(in oklab, var(--clay) 6%, var(--raised));
+  --mark-halo: color-mix(in oklab, var(--mark) 22%, transparent);
+
+  /* Curtain navy: the workroom band, the booking sheet's header and the footer (never owner-editable). */
+  --forest: #17202c;         /* curtain navy */
+  --forest-2: #202a38;       /* a raised panel */
+  --forest-3: #2b3646;       /* a lifted panel, hover */
+  --on-forest: #f4f2ed;      /* 15:1 on navy */
+  --on-forest-soft: #c8ccd3; /* 10:1 */
+  --on-forest-faint: #9da4b0; /* 6.6:1 — small print on navy only */
+  --forest-line: #313c4c;    /* decorative rules on navy */
+  --forest-line-strong: #4b576a;
+  --light: #ffffff;
+
+  /* Owner-editable (brand.accent) — the thread colour — set on <html> at run time. */
+  --accent: #8e2f25;
+  --accent-strong: color-mix(in oklab, var(--accent) 84%, #000);
+  --accent-deep: color-mix(in oklab, var(--accent) 55%, #000);
+  --accent-tint: color-mix(in oklab, var(--accent) 11%, var(--raised));
+  --accent-wash: color-mix(in oklab, var(--accent) 5%, var(--raised));
+  --on-accent: #ffffff;      /* white on madder, 8:1 (the editor checks any new colour at 4.5:1) */
+  /* The thread on navy: lifted so it reads on the dark (focus, highlights, the stitch). */
+  --accent-glow: color-mix(in oklab, var(--accent) 42%, #ffe2da);
+  --on-accent-soft: color-mix(in oklab, var(--on-accent) 88%, var(--accent));
+
+  /* The basting stitch: one dashed line in the thread colour. */
+  --stitch-dash: 0.875rem;
+  --stitch-gap: 0.5rem;
+  --stitch-weight: 2px;
+
+  /* ── Type ───────────────────────────────────────────────── */
+  --font-display: 'Spectral', 'Iowan Old Style', Georgia, serif;
+  --font-text: 'Hanken Grotesk Variable', 'Avenir Next', 'Segoe UI', Arial, sans-serif;
+  --font-sans-display: 'Hanken Grotesk Variable', 'Avenir Next', 'Segoe UI', Arial, sans-serif;
+  /* No monospace: small labels and figures use Hanken Grotesk with tabular figures. */
+  --font-mono: var(--font-text);
+
+  --text-micro: 0.75rem;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-md: clamp(1rem, 0.97rem + 0.12vw, 1.0625rem);
+  --text-lg: clamp(1.125rem, 1.06rem + 0.3vw, 1.3125rem);
+  --text-xl: clamp(1.375rem, 1.2rem + 0.7vw, 1.875rem);
+  --text-2xl: clamp(2.125rem, 1.55rem + 2.4vw, 3.625rem);
+  --text-3xl: clamp(2.5rem, 1.5rem + 4vw, 5rem);
+  --text-hero: clamp(2.375rem, 1.5rem + 3.4vw, 4.625rem);
+    --text-statement: clamp(1.5rem, 1.15rem + 1.4vw, 2.375rem);
+    --text-numeral: clamp(2.25rem, 1.8rem + 1.8vw, 3.25rem);
+  --text-code: clamp(1.875rem, 1.6rem + 1.2vw, 2.375rem);
+  --text-step: clamp(1.5rem, 1.32rem + 0.6vw, 1.875rem);  /* a booking step's heading */
+  --text-sheet: clamp(1.1875rem, 1.1rem + 0.3vw, 1.375rem); /* the booking sheet's title */
+  --text-service: clamp(1.1875rem, 1.1rem + 0.35vw, 1.4375rem);
+  --text-price: clamp(1.25rem, 1.12rem + 0.45vw, 1.5rem);
+  --text-fact: clamp(1.0625rem, 0.98rem + 0.3vw, 1.25rem);
+  --text-wordmark: clamp(1.375rem, 1.27rem + 0.4vw, 1.625rem);
+  --text-footer-name: clamp(3.5rem, 1.6rem + 7vw, 8rem);
+  --text-card: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem);
+
+  --leading-display: 1.02;
+  --leading-heading: 1.06;
+  --leading-body: 1.6;
+  --leading-tight: 1.28;
+
+  --tracking-display: -0.022em;
+  --tracking-eyebrow: 0.12em;
+  --tracking-button: 0.005em;
+  --tracking-code: 0.42em;
+  --tracking-tag: 0.08em;
+  --tracking-wordmark: -0.01em;
+  --tracking-mono: 0.02em;
+
+  --weight-text: 400;
+  --weight-strong: 620;
+  --weight-display: 300;   /* Spectral Light */
+  --weight-sans-display: 620;
+
+  /* No width axis; kept for the shared booking styles. */
+  --stretch-display: 100%;
+  --stretch-label: 100%;
+  --stretch-text: 100%;
+
+  /* Heading style (brand.headings): serif (default) | sans */
+  --heading-font: var(--font-display);
+  --heading-weight: var(--weight-display);
+  --heading-stretch: var(--stretch-display);
+  --heading-tracking: var(--tracking-display);
+  --heading-light-weight: var(--weight-display);
+
+  --measure: 62ch;
+  --measure-lede: 42ch;
+  --measure-title: 14ch;
+
+  /* ── Space ──────────────────────────────────────────────── */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8.5rem;
+
+  --gutter: clamp(1rem, 4.5vw, 4.5rem);
+  --section-pad: clamp(4.5rem, 2.4rem + 6.4vw, 8.5rem);
+  --desk-pad: clamp(var(--space-5), 4vw, var(--space-8));
+  --page-max: 80rem;
+  --header-height: 4.25rem;
+  --sheet-width: 60rem;      /* the booking sheet from 960 px */
+
+  /* ── Sizes ──────────────────────────────────────────────── */
+  --tap: 2.75rem;            /* 44 px — the smallest tap target */
+  --control: 3.25rem;        /* 52 px — buttons */
+  --input: 3rem;             /* 48 px — inputs in the booking sheet */
+  --chip: 2.75rem;           /* 44 px — time chips (the smallest tap target) */
+  --day-cell: 2.75rem;       /* 44 px — month grid cells */
+  --day-card-w: 4rem;        /* 64 px — phone day rail */
+  --day-card-h: 5.25rem;     /* 84 px */
+  --dot: 0.3125rem;          /* 5 px — the "open" mark */
+  --drop: 0.75rem;           /* 12 px */
+  --edge: 3px;               /* the linen edge under the booking sheet's header */
+  --hairline: 1px;
+  --rule-strong: 2px;
+  --focus-width: 2px;
+  --focus-offset: 3px;
+  --logo-height: 1.75rem;
+  --logo-max: 11rem;
+  --summary-width: 17rem;
+  --time-min: 6rem;          /* a time chip's narrowest width */
+  --label-col: 7rem;
+  --form-max: 34rem;
+  --code-width: 15rem;
+  --code-height: 4rem;
+  --sticky-offset: 6rem;     /* room above a step heading for the phone summary strip */
+  --kind-aside: 16rem;       /* a kind's title column in the menu */
+  --figure-w: 7.5rem;        /* a menu row's fitting length / price column */
+  --service-thumb: 4rem;     /* an owner's service photo in the menu */
+  --hero-photo-max: calc(100svh - var(--header-height) - var(--space-7)); /* the first screen's photo, desktop */
+  --status-dot: 0.5rem;
+  --skeleton-block: 20rem;
+  --skeleton-times: 9rem;
+
+  /* ── Shape ──────────────────────────────────────────────── */
+  /* Cut cloth: square edges, a hair of rounding on controls only. */
+  --radius-0: 0;
+  --radius-1: 3px;           /* inputs, chips, small controls */
+  --radius-2: 4px;           /* the booking sheet, cards */
+  --radius-photo: 0;         /* photographs: cut square */
+  --radius-button: 2px;
+  --radius-nail: 50%;        /* round marks (kept name: shared booking styles) */
+  --radius-pill: 999px;
+  --shadow-soft: 0 -0.5rem 1.5rem var(--scrim);
+  --shadow-top: 0 0.5rem 1.5rem var(--scrim);
+  --shadow-print: 0 1.25rem 2.5rem -1.25rem rgb(16 20 28 / 0.34);
+  --shadow-sheet: -1.5rem 0 4rem rgb(16 20 28 / 0.28);
+
+  /* ── Motion ─────────────────────────────────────────────── */
+  --dur-quick: 160ms;
+  --dur-step: 280ms;
+  --dur-enter: 620ms;
+  --dur-photo: 900ms;
+  --dur-sheet: 420ms;
+  --stagger: 70ms;
+  --dur-shimmer: 1600ms;
+  --dur-spin: 900ms;
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.65, 0, 0.35, 1);
+  --rise: 0.875rem;
+  --settle-scale: 1.035;
+
+  /* ── Layers ─────────────────────────────────────────────── */
+  --layer-sticky: 5;
+  --layer-banner: 10;
+  --layer-header: 8;
+}
+
+:root[data-headings='sans'] {
+  --heading-font: var(--font-sans-display);
+  --heading-weight: var(--weight-sans-display);
+  --heading-light-weight: var(--weight-sans-display);
+  --heading-tracking: -0.028em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-quick: 1ms;
+    --dur-step: 1ms;
+    --dur-enter: 1ms;
+    --dur-photo: 1ms;
+    --dur-sheet: 1ms;
+    --stagger: 0ms;
+    --rise: 0px;
+    --settle-scale: 1;
+  }
+}
