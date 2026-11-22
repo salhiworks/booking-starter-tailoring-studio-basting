@@ -39,7 +39,7 @@ your clients).**
 
 | Package | Licence | Notes |
 |---|---|---|
-| `@profitstudio/booking-engine` 2.0.0-beta.3 | MIT | The booking engine and the packaged dashboard |
+| `@profitstudio/booking-engine` 2.0.0-beta.4 | MIT | The booking engine and the packaged dashboard |
 | `react`, `react-dom` | MIT | |
 | `@fontsource/spectral` | OFL-1.1 | Typeface (Spectral — Production Type, github.com/productiontype/Spectral) |
 | `@fontsource-variable/hanken-grotesk` | OFL-1.1 | Typeface (Hanken Grotesk — The Hanken Grotesk Project Authors, github.com/marcologous/hanken-grotesk) |

@@ -30,7 +30,7 @@ loose dashed thread a tailor runs where a garment will change, the design's one 
 Spectral headlines over Hanken Grotesk; square-cut photographs.
 
 Booking runs on [`@profitstudio/booking-engine`](https://www.npmjs.com/package/@profitstudio/booking-engine)
-**2.0.0-beta.3** (pinned) with your own Supabase project and Resend for email.
+**2.0.0-beta.4** (pinned) with your own Supabase project and Resend for email.
 
 ## 1. Try it (no accounts needed)
 
