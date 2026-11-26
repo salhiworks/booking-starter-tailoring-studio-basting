@@ -5,7 +5,7 @@ A one-page booking website for an independent tailoring and alterations studio, 
 for suits, trousers, coats and shirts, wedding and event fittings, made-to-measure and
 repairs) for the owner to make their own. Its identity lives in `src/site.config.ts`;
 `CUSTOMIZE.md` is the prompt that personalizes it. Built around
-**@profitstudio/booking-engine** **2.0.0-beta.4** (pinned; lock in `booking-engine.lock.json`).
+**@profitstudio/booking-engine** **2.0.0** (pinned; lock in `booking-engine.lock.json`).
 The engine owns booking; this project owns the public design.
 
 Read before changing anything:
