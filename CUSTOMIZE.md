@@ -18,7 +18,7 @@ Open and change only these files; don't explore the rest of the project:
 2. index.html and admin/index.html — the studio name, city and description in <title>,
    the meta description and the og tags.
 3. src/content/site.ts — rewrite every DEFAULT text for my studio: the name mark
-   (brand.wordmark — one short word) and the line under it, the line above the headline,
+   (brand.wordmark, up to 40 characters) and the line under it, the line above the headline,
    headline, introduction, the "What we work on" title and lines, the fittings intro, the
    three "How appointments work" facts, the five kind notes, the note about prices, the work
    intro and captions, the four steps of a fitting and "What a booking covers", the workroom
